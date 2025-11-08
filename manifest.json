@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Luperly 7.4b",
+  "version": "7.4.1",
+  "description": "You only need to solve the captcha.:P.",
+  "author": "Luperly",
+  "content_scripts": [
+    {
+      "matches": ["https://key.volcano.wtf/*", "https://work.ink/*", "https://ads.luarmor.net/*"],
+      "js": ["luperly.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ],
+  "permissions": ["declarativeNetRequestWithHostAccess"],
+  "action": {
+    "default_popup": "popup.html"
+  },
+
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "rules",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+
+  "host_permissions": ["https://work.ink/_api/v2/callback/operaGX"]
+}
